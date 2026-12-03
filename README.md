@@ -22,10 +22,63 @@ To Implement Diffie Hellman Key Exchange Algorithm
 
 
 
+#include <stdio.h>
+
+int main()
+{
+    int p, g, a, b, x, y, ka, kb;
+
+    printf("Name: PRIYADHARSHINI P \n");
+    printf("Experiment: Diffie-Hellman Key Exchange\n\n");
+
+    printf("Enter prime number p: ");
+    scanf("%d", &p);
+
+    printf("Enter primitive root g: ");
+    scanf("%d", &g);
+
+    printf("Enter private key of Alice: ");
+    scanf("%d", &a);
+
+    printf("Enter private key of Bob: ");
+    scanf("%d", &b);
+
+    x = 1;
+    for(int i = 0; i < a; i++)
+        x = (x * g) % p;
+
+    y = 1;
+    for(int i = 0; i < b; i++)
+        y = (y * g) % p;
+
+    ka = 1;
+    for(int i = 0; i < a; i++)
+        ka = (ka * y) % p;
+
+    kb = 1;
+    for(int i = 0; i < b; i++)
+        kb = (kb * x) % p;
+
+    printf("\nAlice's Public Key: %d", x);
+    printf("\nBob's Public Key: %d", y);
+    printf("\nAlice's Shared Secret Key: %d", ka);
+    printf("\nBob's Shared Secret Key: %d\n", kb);
+
+    if(ka == kb)
+        printf("Key Exchange Successful");
+
+    return 0;
+}
+
 ## Output:
+
+<img width="1662" height="652" alt="image" src="https://github.com/user-attachments/assets/bd7fd292-f566-4809-ad9c-feb1fa1c976d" />
+
 
 
 
 ## Result:
+
+The Diffie-Hellman Key Exchange Algorithm was implemented and executed successfully. Both Alice and Bob generated the same shared secret key, demonstrating successful key exchange.
   The program is executed successfully
 
